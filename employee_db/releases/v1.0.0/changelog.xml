@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.33.xsd">
+    <include file="schemas/hr.xml" relativeToChangelogFile="true"/>
+    <include file="tables/departments.xml" relativeToChangelogFile="true"/>
+    <include file="tables/employees.xml" relativeToChangelogFile="true"/>
+    <include file="constraints/fk_employee_department.xml" relativeToChangelogFile="true"/>
+    <include file="indexes/idx_employee_department.xml" relativeToChangelogFile="true"/>
+    <changeSet id="1.0.0-get_employee" author="venkata" dbms="postgresql">
+        <sqlFile path="functions/get_employee.sql" relativeToChangelogFile="true" splitStatements="false"/>
+        <rollback>
+            <sqlFile path="rollback/get_employee.sql" relativeToChangelogFile="true" splitStatements="false"/>
+        </rollback>
+    </changeSet>
+    <changeSet id="1.0.0-add_employee" author="venkata" dbms="postgresql">
+        <sqlFile path="procedures/add_employee.sql" relativeToChangelogFile="true" splitStatements="false"/>
+        <rollback>
+            <sqlFile path="rollback/add_employee.sql" relativeToChangelogFile="true" splitStatements="false"/>
+        </rollback>
+    </changeSet>
+    <changeSet id="1.0.0-employee_details" author="venkata" dbms="postgresql">
+        <sqlFile path="views/employee_details.sql" relativeToChangelogFile="true" splitStatements="false"/>
+        <rollback>
+            <sqlFile path="rollback/employee_details.sql" relativeToChangelogFile="true" splitStatements="false"/>
+        </rollback>
+    </changeSet>
+    <changeSet id="1.0.0-normalize_email" author="venkata" dbms="postgresql">
+        <sqlFile path="triggers/normalize_email.sql" relativeToChangelogFile="true" splitStatements="false"/>
+        <rollback>
+            <sqlFile path="rollback/normalize_email.sql" relativeToChangelogFile="true" splitStatements="false"/>
+        </rollback>
+    </changeSet>
+    <changeSet id="1.0.0-employee_email" author="venkata" dbms="postgresql">
+        <sqlFile path="triggers/employee_email.sql" relativeToChangelogFile="true" splitStatements="false"/>
+        <rollback>
+            <sqlFile path="rollback/employee_email.sql" relativeToChangelogFile="true" splitStatements="false"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

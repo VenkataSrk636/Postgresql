@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.33.xsd">
+    <changeSet id="1.0.0-fk_employee_department" author="venkata" dbms="postgresql">
+        <addForeignKeyConstraint constraintName="fk_employee_department"
+            baseTableSchemaName="hr" baseTableName="employees" baseColumnNames="department_id"
+            referencedTableSchemaName="hr" referencedTableName="departments"
+            referencedColumnNames="department_id"/>
+        <rollback>
+            <dropForeignKeyConstraint baseTableSchemaName="hr" baseTableName="employees" constraintName="fk_employee_department"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>
